@@ -1,0 +1,47 @@
+JOHN DOE
+john.doe@email.com | (555) 123-4567
+New York, NY
+
+PROFESSIONAL SUMMARY
+Experienced Data Analyst with 5+ years of expertise in data analysis, business intelligence, and financial modeling. Proven track record of translating complex data into actionable insights and improving business processes through data-driven decision making.
+
+TECHNICAL SKILLS
+Programming: Python, SQL, R, JavaScript
+Data Analysis Tools: Excel, Tableau, Power BI, Google Analytics
+Databases: PostgreSQL, MySQL, MongoDB
+Machine Learning: Scikit-learn, Statistical Analysis
+Platforms: AWS, Google Cloud Platform
+Other: Data Visualization, ETL Processes, A/B Testing
+
+PROFESSIONAL EXPERIENCE
+
+Senior Data Analyst | Tech Corporation
+January 2021 - Present
+- Analyzed large datasets using Python and SQL to identify business trends and patterns
+- Created interactive Tableau dashboards used by 50+ stakeholders
+- Implemented machine learning models to predict customer churn with 85% accuracy
+- Reduced data processing time by 60% through Python automation scripts
+- Led cross-functional team to establish data governance framework
+
+Data Analyst | Analytics Solutions Inc
+June 2018 - December 2020
+- Performed statistical analysis on marketing campaigns resulting in 25% ROI improvement
+- Built ETL pipelines using Python to process 2M+ records daily
+- Developed SQL queries for complex reporting and ad-hoc analysis
+- Created visualizations in Tableau for C-level executives
+
+EDUCATION
+Bachelor of Science in Statistics
+University of Massachusetts
+Graduated: May 2018
+
+CERTIFICATIONS
+- Google Analytics Certified
+- SQL Professional Certification
+- Tableau Desktop Specialist
+
+PROJECTS
+Resume Recommendation System
+- Developed NLP model for resume skill extraction using TF-IDF and Machine Learning
+- Built Flask API for resume analysis and job matching
+- Achieved 90% accuracy in skill classification

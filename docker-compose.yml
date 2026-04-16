@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: job-recommendation-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    networks:
+      - job-network
+
+  # Node.js Backend
+  backend:
+    container_name: job-recommendation-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://admin:password@mongodb:27017/job-recommendation
+      - ML_SERVICE_URL=http://ml_service:5001
+    depends_on:
+      - mongodb
+    networks:
+      - job-network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
+  # Python ML Service
+  ml_service:
+    container_name: job-recommendation-ml
+    build:
+      context: ./ml_module
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    networks:
+      - job-network
+    volumes:
+      - ./ml_module:/app
+      - ml_uploads:/app/uploads
+
+  # React Frontend (optional - for production)
+  frontend:
+    container_name: job-recommendation-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - job-network
+
+volumes:
+  mongodb_data:
+  ml_uploads:
+
+networks:
+  job-network:
+    driver: bridge
